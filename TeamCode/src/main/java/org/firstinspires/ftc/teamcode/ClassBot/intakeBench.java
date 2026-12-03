@@ -16,16 +16,21 @@ public class intakeBench {
         intake3.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
     }
 
-    public void activateIntakes(boolean btn) {
-        if(btn) {
-            intake1.setPower(0.3);
-            intake2.setPower(0.3);
-            intake3.setPower(0.3);
-        }
-        else {
-            intake1.setPower(0);
-            intake2.setPower(0);
-            intake3.setPower(0);
-        }
+    public void activateIntakes() {
+        intake1.setPower(0.3);
+        intake2.setPower(0.3);
+        intake3.setPower(0.3);
+    }
+
+    public void stopIntake() {
+        intake1.setPower(0);
+        intake2.setPower(0);
+        intake3.setPower(0);
+    }
+
+    public void revIntake() {
+        intake1.setPower(-0.3);
+        intake2.setPower(-0.3);
+        intake3.setPower(-0.3);
     }
 }

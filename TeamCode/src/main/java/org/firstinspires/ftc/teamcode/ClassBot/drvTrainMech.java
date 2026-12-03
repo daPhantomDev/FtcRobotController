@@ -10,7 +10,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 
 public class drvTrainMech {
     private DcMotor m_FL, m_BL, m_FR, m_BR;
-    private IMU imu;
+    //private IMU imu;
 
     public void init(HardwareMap hwMap) {
         m_FL = hwMap.get(DcMotorEx.class, "fl_drv");
@@ -51,6 +51,13 @@ public class drvTrainMech {
         m_BL.setPower(maxSpd * (blPwr / maxPwr));
         m_FR.setPower(maxSpd * (frPwr / maxPwr));
         m_BR.setPower(maxSpd * (brPwr / maxPwr));
+    }
+
+    public void stop() {
+        m_FL.setPower(0);
+        m_BL.setPower(0);
+        m_FR.setPower(0);
+        m_BR.setPower(0);
     }
 
 //    public void driveFieldReletive(double forward, double strafe, double rotate) {
